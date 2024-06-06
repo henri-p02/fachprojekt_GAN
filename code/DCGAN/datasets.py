@@ -8,7 +8,8 @@ from tqdm import tqdm
 
 MNIST_NORM = transforms.Normalize([0.1306605190038681], [0.308107852935791])
 CELEBA_NORM: dict[int, transforms.Normalize] = {
-    32: transforms.Normalize([0.5084, 0.4223, 0.3768], [0.3072, 0.2849, 0.2833])
+    32: transforms.Normalize([0.5084, 0.4223, 0.3768], [0.3072, 0.2849, 0.2833]),
+    64: transforms.Normalize([0.5084, 0.4224, 0.3767], [0.3012, 0.2788, 0.2773])
 }
 
 #######################################
@@ -33,19 +34,20 @@ CELEBA_NORM: dict[int, transforms.Normalize] = {
 #
 
 
-def create_dataset(dataset_name: Literal['mnist', 'celeba'], batch_size: int, normalize: Optional[transforms.Normalize] = None) -> tuple[DataLoader[Any], DataLoader[Any]]:
+def create_dataset(dataset_name: Literal['mnist', 'celeba'], batch_size: int, normalize: Optional[transforms.Normalize] = None, celeba_crop: int = 64) -> tuple[DataLoader[Any], DataLoader[Any]]:
     """Creates datasets for training
 
     Args:
         dataset_name (Literal[&#39;mnist&#39;, &#39;celeba&#39;]): which dataset to create
         batch_size (int): batch size of the dataloader
         normalize (Normalize | None): normalization layer for data transform. Defaults to None.
+        celeba_crop (int): size that the CelebA images are cropped to. Has no effect for MNIST. Defaults to 64.
 
     Returns:
         tuple[DataLoader[Any], DataLoader[Any]]: First DataLoader is for training data, second is for test data
     """
     if dataset_name == 'celeba':
-        return load_celeba(batch_size, normalize)
+        return load_celeba(batch_size, celeba_crop, normalize)
     else:
         return load_mnist(batch_size, normalize)
     
@@ -69,12 +71,12 @@ def load_mnist(batch_size: int, normalize: transforms.Normalize | None) -> tuple
     
     return (train_loader, test_loader)
 
-def load_celeba(batch_size: int, normalize: transforms.Normalize | None) -> tuple[DataLoader[Any], DataLoader[Any]]:
+def load_celeba(batch_size: int, crop_size: int, normalize: transforms.Normalize | None) -> tuple[DataLoader[Any], DataLoader[Any]]:
     transform = transforms.Compose([
         transforms.ToImage(),
         transforms.ToDtype(torch.float32, scale=True),
         transforms.CenterCrop(178),
-        transforms.Resize(32)
+        transforms.Resize(64)
     ])
     
     if not normalize is None:
