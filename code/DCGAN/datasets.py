@@ -11,6 +11,28 @@ CELEBA_NORM: dict[int, transforms.Normalize] = {
     32: transforms.Normalize([0.5084, 0.4223, 0.3768], [0.3072, 0.2849, 0.2833])
 }
 
+#######################################
+########    HOW TO - CELEBA    ########
+#######################################
+# Usually at the first run, the library should download this files
+# on its own, but it doesn't (:
+#
+# 1. Create folder data/celeba
+# 2. Download the following files from this link:
+#       https://drive.google.com/drive/folders/0B7EVK8r0v71pWEZsZE9oNnFzTm8?resourcekey=0-5BR16BdXnb8hVj6CNHKzLg
+#
+#   * img_align_celeba.zip
+#   * identity_CelebA.txt
+#   * list_attr_celeba.txt
+#   * list_bbox_celeba.txt
+#   * list_eval_partition.txt
+#   * list_landmarks_align_celeba.txt
+#
+# 3. Move them all to data/celeba
+# 4. Done -> run the code
+#
+
+
 def create_dataset(dataset_name: Literal['mnist', 'celeba'], batch_size: int, normalize: Optional[transforms.Normalize] = None) -> tuple[DataLoader[Any], DataLoader[Any]]:
     """Creates datasets for training
 
