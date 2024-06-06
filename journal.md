@@ -1,3 +1,4 @@
 | Date | Name | Changes |
 | - | - | - |
 | 05.06. | Jannik | Add generator & discriminator networks |
+| 06.06. | Henri | Add dataloader and help functions on datasets |
