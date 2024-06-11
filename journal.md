@@ -3,3 +3,4 @@
 | 05.06. | Jannik | Add generator & discriminator networks |
 | 06.06. | Henri | Add dataloader and help functions on datasets |
 | 09.06. | Tristan | Implement basic sampling for Generator |
+| 11.06. | Jannik | Refactor sampling, fix layout issues |
