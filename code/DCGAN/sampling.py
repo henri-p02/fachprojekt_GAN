@@ -1,65 +1,73 @@
-from io import BufferedWriter
-from typing import Optional
+import math
+import matplotlib.pyplot as plt
+import torch
+import numpy as np
+
 from networks_mnist import Generator as GeneratorMNIST
 from networks_cifar import Generator as GeneratorCIFAR
-import matplotlib.pyplot as plt
 
-#TODO BufferedWriter not needed?
-def sample_mnist(g: GeneratorMNIST, num: int = 100, savePDF: bool = False, file: Optional[BufferedWriter] = None) -> None:
+
+def sample_mnist(G: GeneratorMNIST, n: int = 25, file: str = None) -> None:
     """Samples from a given GAN Generator for MNIST data. Either prints out the results or writes
     it into given file
 
     Args:
-        g (Generator): the generator network of the GAN
-        num (int): number of samples
-        file (BufferedWriter, optional): Opened file to write samples to. If None, just display samples. Defaults to None.
+        G (Generator): the generator network of the GAN
+        n (int): number of samples
+        file (str): file to save samples into. If None, just display samples. Defaults to None.
     """
-    rows = 10           #TODO Find clean way to display any number of samples; currently only squared amount clean -> keep cols + hide empty plots?
-    cols = 10
-    images = []
+    noise = torch.randn((n, 100))
+    samples = G(noise)
 
-    for i in range(num):
-        noise = torch.randn((1, 100))           #TODO correct??
-        sampleImage = g(noise)
-        images.append(sampleImage.reshape((28,28)))     #TODO specify image? Color etc.
+    cols = round(math.sqrt(n))
+    rows = math.ceil(n / cols)
 
-    fig, axs = plt.subplots(rows, cols, figsize=(28, 28))
+    fig, axs = plt.subplots(rows, cols, figsize=(10, 10))
     axs = axs.flatten()
-    for img, ax in zip(images, axs):
-        ax.imshow(img.detach().numpy())   #TODO avoid detach numpy??
+    for img, ax in zip(samples, axs):
+        ax.imshow(img.squeeze().detach().numpy())
         ax.axis('off')
 
+    # delete empty plots
+    [fig.delaxes(ax) for ax in axs if not ax.has_data()]
+
     plt.tight_layout()
-    #plt.subplots_adjust(hspace=0.2)
 
-    if(savePDF): plt.savefig(f'sampleMNIST.pdf', format='pdf')      #TODO naming convention
-    else: plt.show()
+    if file: 
+        plt.savefig(file)
+    else: 
+        plt.show()
 
-#TODO BufferedWriter not needed?
-def sample_cifar(g: GeneratorCIFAR, num: int = 25, savePFD: bool = False, file: Optional[BufferedWriter] = None) -> None:
+
+def sample_cifar(G: GeneratorCIFAR, n: int = 25, file: str = None) -> None:
     """Samples from a given GAN Generator for CIFAR data. Either prints out the results or writes
     it into given file
 
     Args:
         g (Generator): the generator network of the GAN
         num (int): number of samples
-        file (BufferedWriter, optional): Opened file to write samples to. If None, just display samples. Defaults to None.
+        file (str): file to save samples into. If None, just display samples. Defaults to None.
     """
-    rows = 5            #TODO Find clean way to display any number of samples; currently only squared amount clean -> keep cols + hide empty plots?
-    cols = 5
-    images = []
-    for i in range(num):
-        noise = torch.randn((1, 100))
-        sampleImage = g(noise)
-        images.append(sampleImage.reshape((64,64)))
+    noise = torch.randn((n, 100))
+    samples = G(noise)
 
-    fig, axs = plt.subplots(rows, cols, figsize=(64, 64))
+    cols = round(math.sqrt(n))
+    rows = math.ceil(n / cols)
+
+    fig, axs = plt.subplots(rows, cols, figsize=(10, 10))
     axs = axs.flatten()
-    for img, ax in zip(images, axs):
-        ax.imshow(img.detach().numpy())   #TODO avoid detach numpy??
+    for img, ax in zip(samples, axs):
+        img = img.detach().numpy()
+        img = np.moveaxis(img, 0, -1)
+        ax.imshow(img)
         ax.axis('off')
+
+    # delete empty plots
+    [fig.delaxes(ax) for ax in axs if not ax.has_data()]
 
     plt.tight_layout()
 
-    if(savePDF): plt.savefig('sampleCIFAR.pdf', format='pdf')       #TODO naming convention
-    else: plt.show()
+    if file:
+        plt.savefig(file)
+    else:
+        plt.show()
