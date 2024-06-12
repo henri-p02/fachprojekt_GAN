@@ -7,7 +7,7 @@ from networks_mnist import Generator as GeneratorMNIST
 from networks_cifar import Generator as GeneratorCIFAR
 
 
-def sample_mnist(G: GeneratorMNIST, n: int = 25, filename: str = None, device: torch.device = torch.device('cpu')) -> None:
+def sample_mnist(G: GeneratorMNIST, n: int = 25, filename: str|None = None, device: torch.device = torch.device('cpu')) -> None:
     """Samples from a given GAN Generator for MNIST data. Either prints out the results or writes
     it into given file
 
@@ -16,6 +16,9 @@ def sample_mnist(G: GeneratorMNIST, n: int = 25, filename: str = None, device: t
         n (int): number of samples
         filename (str): file to save samples into. If None, just display samples. Defaults to None.
     """
+    
+    G.eval()
+    
     noise = torch.randn((n, 100), device=device)
     samples = G(noise)
     
@@ -41,7 +44,7 @@ def sample_mnist(G: GeneratorMNIST, n: int = 25, filename: str = None, device: t
         plt.show()
 
 
-def sample_cifar(G: GeneratorCIFAR, n: int = 25, filename: str = None) -> None:
+def sample_cifar(G: GeneratorCIFAR, n: int = 25, filename: str|None = None, device: torch.device = torch.device('cpu')) -> None:
     """Samples from a given GAN Generator for CIFAR data. Either prints out the results or writes
     it into given file
 
@@ -50,7 +53,10 @@ def sample_cifar(G: GeneratorCIFAR, n: int = 25, filename: str = None) -> None:
         num (int): number of samples
         filename (str): file to save samples into. If None, just display samples. Defaults to None.
     """
-    noise = torch.randn((n, 100))
+    
+    G.eval()
+    
+    noise = torch.randn((n, 100), device=device)
     samples = G(noise)
 
     cols = round(math.sqrt(n))
