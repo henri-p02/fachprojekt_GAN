@@ -18,6 +18,8 @@ def sample_mnist(G: GeneratorMNIST, n: int = 25, file: str = None) -> None:
     """
     noise = torch.randn((n, 100))
     samples = G(noise)
+    
+    samples = (samples + 1) / 2
 
     cols = round(math.sqrt(n))
     rows = math.ceil(n / cols)
@@ -25,7 +27,7 @@ def sample_mnist(G: GeneratorMNIST, n: int = 25, file: str = None) -> None:
     fig, axs = plt.subplots(rows, cols, figsize=(10, 10))
     axs = axs.flatten()
     for img, ax in zip(samples, axs):
-        ax.imshow(img.squeeze().detach().numpy())
+        ax.imshow(img.squeeze().detach().numpy(), cmap='gray')
         ax.axis('off')
 
     # delete empty plots
