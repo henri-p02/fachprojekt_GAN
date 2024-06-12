@@ -6,3 +6,4 @@
 | 11.06. | Jannik | Refactor sampling, fix layout issues |
 | 12.06. | Henri | Improve MNIST sampling by showing beautiful b&w pictures |
 | 12.06. | Jannik | Implement basic training loop |
+| 12.06. | Henri | Weight intialization according to paper |
