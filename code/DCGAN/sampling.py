@@ -18,6 +18,8 @@ def sample_mnist(G: GeneratorMNIST, n: int = 25, filename: str = None, device: t
     """
     noise = torch.randn((n, 100), device=device)
     samples = G(noise)
+    
+    samples = (samples + 1) / 2
 
     cols = round(math.sqrt(n))
     rows = math.ceil(n / cols)
