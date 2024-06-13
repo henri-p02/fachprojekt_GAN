@@ -6,19 +6,21 @@ class Generator(nn.Module):
 
     self.model = nn.Sequential(
       # 1x100
-      nn.Linear(100, 512*7*7),
-      # 1x25088
-      nn.Unflatten(1, (512, 7, 7)),
-      # 512@7x7
-      nn.ConvTranspose2d(512, 256, kernel_size=5, stride=1, padding=2),
-      nn.BatchNorm2d(256),
-      nn.ReLU(),
-      # 256@7x7
-      nn.ConvTranspose2d(256, 128, kernel_size=4, stride=2, padding=1),
+      nn.Linear(100, 256*4*4, bias=False),
+      # 1x4096
+      nn.Unflatten(1, (256, 4, 4)),
+      # 256@4x4
+      nn.ConvTranspose2d(256, 128, kernel_size=3, stride=2, padding=1, bias=False),
       nn.BatchNorm2d(128),
       nn.ReLU(),
-      # 128@14x14
-      nn.ConvTranspose2d(128, 1, kernel_size=4, stride=2, padding=1),
+      # nn.Dropout2d(0.1),
+      # 128@7x7
+      nn.ConvTranspose2d(128, 64, kernel_size=4, stride=2, padding=1, bias=False),
+      nn.BatchNorm2d(64),
+      nn.ReLU(),
+      # nn.Dropout2d(0.1),
+      # 64@14x14
+      nn.ConvTranspose2d(64, 1, kernel_size=4, stride=2, padding=1, bias=False),
       nn.Tanh(),
       # 1@28x28
     )
@@ -33,24 +35,18 @@ class Discriminator(nn.Module):
 
     self.model = nn.Sequential(
       # 1@28x28
-      nn.Conv2d(1, 128, kernel_size=5, stride=1, padding=2),
+      nn.Conv2d(1, 64, kernel_size=5, stride=2, padding=2, bias=False),
       nn.LeakyReLU(0.2),
-      # 128@28x28
-      nn.Conv2d(128, 256, kernel_size=5, stride=2, padding=2),
-      nn.BatchNorm2d(256),
+      # nn.Dropout2d(0.1),
+      # 64@14x14
+      nn.Conv2d(64, 128, kernel_size=5, stride=2, padding=2, bias=False),
+      nn.BatchNorm2d(128),
       nn.LeakyReLU(0.2),
-      # 256@14x14
-      nn.Conv2d(256, 512, kernel_size=5, stride=2, padding=2),
-      nn.BatchNorm2d(512),
-      nn.LeakyReLU(0.2),
-      # 512@7x7
-      nn.Conv2d(512, 1024, kernel_size=5, stride=2, padding=2),
-      nn.BatchNorm2d(1024),
-      nn.LeakyReLU(0.2),
-      # 1024@4x4
+      # nn.Dropout2d(0.1),
+      # 128@7@7
       nn.Flatten(),
-      # 1x16384
-      nn.Linear(1024*4*4, 1),
+      # 1x6272
+      nn.Linear(128*7*7, 1, bias=False),
       nn.Sigmoid(),
       # 1x1
     )

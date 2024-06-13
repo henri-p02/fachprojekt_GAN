@@ -161,3 +161,8 @@ cython_debug/
 
 # exclude downloaded data
 data/
+
+# exclude samples
+samples/
+
+x.ipynb

@@ -7,3 +7,4 @@
 | 12.06. | Henri | Improve MNIST sampling by showing beautiful b&w pictures |
 | 12.06. | Jannik | Implement basic training loop |
 | 12.06. | Henri | Weight intialization according to paper |
+| 13.06. | Jannik | Tweak networks, plot losses, add seeds |
