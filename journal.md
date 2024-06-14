@@ -8,3 +8,4 @@
 | 12.06. | Jannik | Implement basic training loop |
 | 12.06. | Henri | Weight intialization according to paper |
 | 13.06. | Jannik | Tweak networks, plot losses, add seeds |
+| 14.06. | Tristan | Implement evaluation of mean G and D loss for test dataset|
