@@ -17,12 +17,12 @@ def evaluate(G: GeneratorMNIST, D: DiscriminatorMNIST, test_loader: DataLoader) 
         tuple[float, float]: tuple of mean Generator loss and mean Discriminator loss for whole test dataset
     """
     noise_dim = 100
-    batch_size = 128    #???
+    batch_size = DataLoader.batch_size
 
     G_losses = []
     D_losses = []
 
-    for batch_index, (data, _) in enumerate(test_loader):
+    for batch_index, (data, _) in enumerate(test_loader):           #Replace with (data, _) in test_loader? batch_index not needed
         real_data = data.to(device) 
         noise = torch.randn((batch_size, noise_dim), device=device)
         fake_data = G(noise)
