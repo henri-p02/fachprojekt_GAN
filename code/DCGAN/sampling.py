@@ -69,13 +69,15 @@ def sample_cifar(G: GeneratorCIFAR, n: int = 25, seed: int = None, filename: str
     noise = torch.randn((n, 100), device=device)
     samples = G(noise)
 
+    samples = (samples + 1) / 2 #check if correct
+
     cols = round(math.sqrt(n))
     rows = math.ceil(n / cols)
 
     fig, axs = plt.subplots(rows, cols, figsize=(10, 10))
     axs = axs.flatten()
     for img, ax in zip(samples, axs):
-        img = img.detach().numpy()
+        img = img.detach().cpu().numpy()
         img = np.moveaxis(img, 0, -1)
         ax.imshow(img)
         ax.axis('off')
