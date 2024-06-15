@@ -1,11 +1,20 @@
-import numpy as np
-from torch.utils.data import DataLoader
-from networks import DCGAN
+import torch
+import torch.nn as nn
 
-from networks_mnist import Generator as GeneratorMNIST
-from networks_mnist import Discriminator as DiscriminatorMNIST
+#from networks_mnist import Generator as GeneratorMNIST
+#from networks_mnist import Discriminator as DiscriminatorMNIST
 
-def evaluate(G: GeneratorMNIST, D: DiscriminatorMNIST, test_loader: DataLoader) -> tuple[float, float]:
+def discriminator_loss(D_output_real, D_output_fake):
+    loss = nn.BCELoss()
+    return loss(D_output_real, torch.ones_like(D_output_real)) + loss(D_output_fake, torch.zeros_like(D_output_fake))
+
+def generator_loss(D_output_fake):
+    loss = nn.BCELoss()
+    return loss(D_output_fake, torch.ones_like(D_output_fake))
+
+
+#def evaluate(G: GeneratorMNIST, D: DiscriminatorMNIST, test_loader: DataLoader, device: torch.cuda.device) -> tuple[float, float]:
+def evaluate(G, D, test_loader, device):
     """Calculate the mean loss for the entire test dataset.
 
     Args:
@@ -16,32 +25,35 @@ def evaluate(G: GeneratorMNIST, D: DiscriminatorMNIST, test_loader: DataLoader) 
     Returns:
         tuple[float, float]: tuple of mean Generator loss and mean Discriminator loss for whole test dataset
     """
+    G.eval()
+    D.eval()
+
     noise_dim = 100
-    batch_size = DataLoader.batch_size
+    batch_size = test_loader.batch_size
 
-    G_losses = []
-    D_losses = []
+    num_batches = 0.0
 
-    for batch_index, (data, _) in enumerate(test_loader):           #Replace with (data, _) in test_loader? batch_index not needed
+    G_losses = 0.0
+    D_losses = 0.0
+
+    for data, _ in test_loader:
         real_data = data.to(device) 
-        noise = torch.randn((batch_size, noise_dim), device=device)
+        noise = torch.randn((len(data), noise_dim), device=device)
         fake_data = G(noise)
+        batch_size_ratio = len(data)/batch_size
+        num_batches += batch_size_ratio
 
         with torch.no_grad():
+            fake_data = G(noise)
+
             D_output_real = D(real_data).reshape(-1)
-            D_loss_real = nn.functional.binary_cross_entropy(D_output_real, torch.ones_like(D_output_real))
+            D_output_fake = D(fake_data).reshape(-1)
 
-            D_output_fake = D(fake_data.detach()).reshape(-1)
-            D_loss_fake = nn.functional.binary_cross_entropy(D_output_fake, torch.zeros_like(D_output_fake))
+            D_loss = discriminator_loss(D_output_real, D_output_fake).item()
 
-            D_loss = D_loss_real + D_loss_fake
+            G_loss = generator_loss(D_output_fake).item()
 
+        G_losses += batch_size_ratio * G_loss
+        D_losses += batch_size_ratio * D_loss
 
-            D_output = D(fake_data).reshape(-1)
-            G_loss = nn.functional.binary_cross_entropy(D_output, torch.ones_like(D_output))
-
-
-            G_losses.append(G_loss.item())
-            D_losses.append(D_loss.item())
-
-    return [np.sum(G_losses)/enumerate(test_loader), np.sum(D_losses)/enumerate(test_loader)]
+    return G_losses/num_batches, D_losses/num_batches
