@@ -55,7 +55,7 @@ class Discriminator(nn.Module):
       nn.Flatten(),
       # 1x16384
       nn.Linear(1024*4*4, 1, bias = False),
-      nn.Sigmoid(),
+      # nn.Sigmoid(),
       # 1x1
     )
 
