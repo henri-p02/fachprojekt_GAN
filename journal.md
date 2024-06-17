@@ -10,3 +10,4 @@
 | 13.06. | Jannik | Tweak networks, plot losses, add seeds |
 | 14.06. | Tristan | Implement evaluation of mean G and D loss for test dataset|
 | 15.06. | Tristan | Attempt to add AMP to training loop|
+| 17.06. | Henri | Add interpolation in latent space |

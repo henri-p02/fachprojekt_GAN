@@ -7,10 +7,7 @@ import torchvision.transforms.v2 as transforms
 from tqdm import tqdm
 
 MNIST_NORM = transforms.Normalize([0.5], [0.5])
-CELEBA_NORM: dict[int, transforms.Normalize] = {
-    32: transforms.Normalize([0.5084, 0.4223, 0.3768], [0.3072, 0.2849, 0.2833]),
-    64: transforms.Normalize([0.5084, 0.4224, 0.3767], [0.3012, 0.2788, 0.2773])
-}
+CELEBA_NORM = transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
 
 #######################################
 ########    HOW TO - CELEBA    ########
@@ -71,12 +68,11 @@ def load_mnist(batch_size: int, normalize: transforms.Normalize | None) -> tuple
     
     return (train_loader, test_loader)
 
-def load_celeba(batch_size: int, crop_size: int, normalize: transforms.Normalize | None) -> tuple[DataLoader[Any], DataLoader[Any]]:
-    transform = transforms.Compose([
-        transforms.ToImage(),
-        transforms.ToDtype(torch.float32, scale=True),
-        transforms.CenterCrop(178),
-        transforms.Resize(64)
+def load_celeba(batch_size: int, image_size: int, normalize: transforms.Normalize | None) -> tuple[DataLoader[Any], DataLoader[Any]]:
+    transform=transforms.Compose([
+                               transforms.Resize(image_size),
+                               transforms.CenterCrop(image_size),
+                               transforms.ToTensor(),
     ])
     
     if not normalize is None:
