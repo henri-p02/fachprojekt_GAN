@@ -10,4 +10,9 @@
 | 13.06. | Jannik | Tweak networks, plot losses, add seeds |
 | 14.06. | Tristan | Implement evaluation of mean G and D loss for test dataset|
 | 15.06. | Tristan | Attempt to add AMP to training loop|
+| 15.06. | Anton | Tweak CelebA networks, fix bug in sample_cifar|
+| 15.06. | Anton | Complete implementation of evaluate function|
+| 16.06. | Anton | Add extended training notebook for both datasets and some training options|
+| 16.06. | Anton | Add alternative network structures for G and D where D hast less parameters|
 | 17.06. | Henri | Add interpolation in latent space |
+| 17.06. | Anton | Add SummaryWriter to log training progress|
