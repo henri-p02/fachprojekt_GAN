@@ -5,11 +5,11 @@ import torch.nn as nn
 #from networks_mnist import Discriminator as DiscriminatorMNIST
 
 def discriminator_loss(D_output_real, D_output_fake):
-    loss = nn.BCELoss()
+    loss = nn.BCEWithLogitsLoss()
     return loss(D_output_real, torch.ones_like(D_output_real)) + loss(D_output_fake, torch.zeros_like(D_output_fake))
 
 def generator_loss(D_output_fake):
-    loss = nn.BCELoss()
+    loss = nn.BCEWithLogitsLoss()
     return loss(D_output_fake, torch.ones_like(D_output_fake))
 
 
