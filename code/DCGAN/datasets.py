@@ -118,30 +118,6 @@ def visualize_dataset(dataloader: DataLoader[Any], nRows: int = 4, normalizer: t
     grid = grid.permute(1, 2, 0)
     plt.imshow(grid)
     plt.axis('off')
-    
-def calc_mean_std(dataloader: DataLoader[Any]) -> tuple[torch.Tensor, torch.Tensor]:
-    """Calculates the mean and std over all pixels for each channel
-
-    Args:
-        dataloader (DataLoader[Any]): DataLoader providing the images
-
-    Returns:
-        tuple[torch.Tensor, torch.Tensor]: Tupel. First tensor is mean, second is std.
-    """
-    one_img = next(iter(dataloader))[0]
-    image_size = one_img.size(2) * one_img.size(3)
-    dims = one_img.size(1)
-
-    psum = torch.zeros(dims)
-    psums = torch.zeros(dims)
-    for inputs in tqdm(dataloader):
-        psum += inputs[0].sum([0, 2, 3])
-        psums += (inputs[0] **2).sum([0, 2, 3])
-
-    countp = len(dataloader.dataset) * image_size  # type: ignore
-    avg = (psum/countp)
-    std = torch.sqrt((psums / countp) - avg ** 2)
-    return (avg, std)
 
 def inverse_normalize(normalizer: transforms.Normalize) -> transforms.Transform:
     """Calculates an inverse function to normalizer
