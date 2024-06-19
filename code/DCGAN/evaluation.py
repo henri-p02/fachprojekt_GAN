@@ -1,25 +1,23 @@
 import torch
 import torch.nn as nn
 
-#from networks_mnist import Generator as GeneratorMNIST
-#from networks_mnist import Discriminator as DiscriminatorMNIST
 
 def discriminator_loss(D_output_real, D_output_fake):
     loss = nn.BCEWithLogitsLoss()
     return loss(D_output_real, torch.ones_like(D_output_real)) + loss(D_output_fake, torch.zeros_like(D_output_fake))
+
 
 def generator_loss(D_output_fake):
     loss = nn.BCEWithLogitsLoss()
     return loss(D_output_fake, torch.ones_like(D_output_fake))
 
 
-#def evaluate(G: GeneratorMNIST, D: DiscriminatorMNIST, test_loader: DataLoader, device: torch.cuda.device) -> tuple[float, float]:
 def evaluate(G, D, test_loader, device):
     """Calculate the mean loss for the entire test dataset.
 
     Args:
-        G (GeneratorMnist): Generator for MNIST data
-        D (DiscriminatorMnist): Discriminator for MNIST data
+        G: Generator network
+        D: Discriminator network
         test_loader (DataLoader): DataLoader for test dataset
 
     Returns:

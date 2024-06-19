@@ -16,3 +16,4 @@
 | 16.06. | Anton | Add alternative network structures for G and D where D hast less parameters|
 | 17.06. | Henri | Add interpolation in latent space |
 | 17.06. | Anton | Add SummaryWriter to log training progress|
+| 19.06. | Jannik | Add trained models, logs, presentation notebooks |

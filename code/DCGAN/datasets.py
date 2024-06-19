@@ -4,10 +4,7 @@ from typing import Literal, Any, Optional
 import torchvision
 import matplotlib.pyplot as plt
 import torchvision.transforms.v2 as transforms
-from tqdm import tqdm
 
-MNIST_NORM = transforms.Normalize([0.5], [0.5])
-CELEBA_NORM = transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
 
 #######################################
 ########    HOW TO - CELEBA    ########
@@ -29,6 +26,10 @@ CELEBA_NORM = transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
 # 3. Move them all to data/celeba
 # 4. Done -> run the code
 #
+
+
+MNIST_NORM = transforms.Normalize([0.5], [0.5])
+CELEBA_NORM = transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
 
 
 def create_dataset(dataset_name: Literal['mnist', 'celeba'], batch_size: int, normalize: Optional[transforms.Normalize] = None, celeba_crop: int = 64) -> tuple[DataLoader[Any], DataLoader[Any]]:
@@ -68,6 +69,7 @@ def load_mnist(batch_size: int, normalize: transforms.Normalize | None) -> tuple
     
     return (train_loader, test_loader)
 
+
 def load_celeba(batch_size: int, image_size: int, normalize: transforms.Normalize | None) -> tuple[DataLoader[Any], DataLoader[Any]]:
     transform=transforms.Compose([
                                transforms.Resize(image_size),
@@ -90,6 +92,7 @@ def load_celeba(batch_size: int, image_size: int, normalize: transforms.Normaliz
     test_loader = DataLoader(test_data, batch_size=batch_size,num_workers=4)
     
     return (train_loader, test_loader)
+
 
 def visualize_dataset(dataloader: DataLoader[Any], nRows: int = 4, normalizer: transforms.Normalize | None = None) -> None:
     """Visualize a few images from dataset
@@ -118,6 +121,7 @@ def visualize_dataset(dataloader: DataLoader[Any], nRows: int = 4, normalizer: t
     grid = grid.permute(1, 2, 0)
     plt.imshow(grid)
     plt.axis('off')
+
 
 def inverse_normalize(normalizer: transforms.Normalize) -> transforms.Transform:
     """Calculates an inverse function to normalizer

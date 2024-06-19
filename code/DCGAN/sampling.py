@@ -4,7 +4,7 @@ import torch
 import numpy as np
 
 from networks_mnist import Generator as GeneratorMNIST
-from networks_cifar import Generator as GeneratorCIFAR
+from networks_celeba import Generator as GeneratorCELEBA
 
 
 def sample_mnist(G: GeneratorMNIST, n: int = 25, seed: int = None, filename: str|None = None, device: torch.device = torch.device('cpu')) -> None:
@@ -49,8 +49,8 @@ def sample_mnist(G: GeneratorMNIST, n: int = 25, seed: int = None, filename: str
         plt.show()
 
 
-def sample_cifar(G: GeneratorCIFAR, n: int = 25, seed: int = None, filename: str|None = None, device: torch.device = torch.device('cpu')) -> None:
-    """Samples from a given GAN Generator for CIFAR data. Either prints out the results or writes
+def sample_celeba(G: GeneratorCELEBA, n: int = 25, seed: int = None, filename: str|None = None, device: torch.device = torch.device('cpu')) -> None:
+    """Samples from a given GAN Generator for CELEBA data. Either prints out the results or writes
     it into given file
 
     Args:
@@ -69,7 +69,7 @@ def sample_cifar(G: GeneratorCIFAR, n: int = 25, seed: int = None, filename: str
     noise = torch.randn((n, 100), device=device)
     samples = G(noise)
 
-    samples = (samples + 1) / 2 #check if correct
+    samples = (samples + 1) / 2
 
     cols = round(math.sqrt(n))
     rows = math.ceil(n / cols)
