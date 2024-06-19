@@ -54,6 +54,7 @@ def load_mnist(batch_size: int, normalize: transforms.Normalize | None) -> tuple
     transform = transforms.Compose([
         transforms.ToImage(),
         transforms.ToDtype(torch.float32, scale=True),
+        transforms.Resize((64, 64))
     ])
     if not normalize is None:
         transform = transforms.Compose([
