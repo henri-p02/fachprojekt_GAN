@@ -58,8 +58,10 @@ class SimpleGenerator(nn.Module):
 
     self.model = nn.Sequential(
       nn.Linear(64, 512),
+      nn.BatchNorm1d(512),
       nn.ReLU(),
       nn.Linear(512, 512),
+      nn.BatchNorm1d(512),
       nn.ReLU(),
       nn.Linear(512, 28*28),
       nn.Tanh()
@@ -94,22 +96,14 @@ class SimpleDiscriminator(nn.Module):
     self.lin_x = nn.Sequential(
       nn.Linear(28*28, 512),
       nn.ReLU(),
-      nn.Linear(512, 512),
-      nn.ReLU(),
       nn.Linear(512, 256)
     )
 
     self.lin_z = nn.Sequential(
-      nn.Linear(64, 256),
-      nn.ReLU(),
-      nn.Linear(256, 256)
+      nn.Linear(64, 256)
     )
 
     self.lin_xz = nn.Sequential(
-      nn.ReLU(),
-      nn.Linear(512, 1024),
-      nn.ReLU(),
-      nn.Linear(1024, 512),
       nn.ReLU(),
       nn.Linear(512, 512),
       nn.ReLU(),
