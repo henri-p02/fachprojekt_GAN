@@ -53,11 +53,11 @@ class Discriminator(nn.Module):
     return self.model(x)
 
 class SimpleGenerator(nn.Module):
-  def __init__(self):
+  def __init__(self, noise_dim):
     super().__init__()
 
     self.model = nn.Sequential(
-      nn.Linear(64, 512),
+      nn.Linear(noise_dim, 512),
       nn.BatchNorm1d(512),
       nn.ReLU(),
       nn.Linear(512, 512),
@@ -73,7 +73,7 @@ class SimpleGenerator(nn.Module):
     return x
 
 class SimpleEncoder(nn.Module):
-  def __init__(self):
+  def __init__(self, noise_dim):
     super().__init__()
 
     self.model = nn.Sequential(
@@ -81,7 +81,7 @@ class SimpleEncoder(nn.Module):
       nn.ReLU(),
       nn.Linear(512, 512),
       nn.ReLU(),
-      nn.Linear(512, 64)
+      nn.Linear(512, noise_dim)
     )
   
   def forward(self, x):
@@ -90,7 +90,7 @@ class SimpleEncoder(nn.Module):
     return x
 
 class SimpleDiscriminator(nn.Module):
-  def __init__(self):
+  def __init__(self, noise_dim):
     super().__init__()
 
     self.lin_x = nn.Sequential(
@@ -100,7 +100,7 @@ class SimpleDiscriminator(nn.Module):
     )
 
     self.lin_z = nn.Sequential(
-      nn.Linear(64, 256)
+      nn.Linear(noise_dim, 256)
     )
 
     self.lin_xz = nn.Sequential(
