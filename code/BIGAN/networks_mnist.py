@@ -57,14 +57,13 @@ class SimpleGenerator(nn.Module):
     super().__init__()
 
     self.model = nn.Sequential(
-      nn.Linear(noise_dim, 512),
-      nn.BatchNorm1d(512),
+      nn.Linear(noise_dim, 1024),     # HL1
       nn.ReLU(),
-      nn.Linear(512, 512),
-      nn.BatchNorm1d(512),
+      nn.Linear(1024, 1024),          # HL2
+      nn.BatchNorm1d(1024),
       nn.ReLU(),
-      nn.Linear(512, 28*28),
-      nn.Tanh()
+      nn.Linear(1024, 28*28),
+      #nn.Tanh()                  #Remove??
     )
 
   def forward(self, x):
@@ -77,11 +76,12 @@ class SimpleEncoder(nn.Module):
     super().__init__()
 
     self.model = nn.Sequential(
-      nn.Linear(28*28, 512),
-      nn.ReLU(),
-      nn.Linear(512, 512),
-      nn.ReLU(),
-      nn.Linear(512, noise_dim)
+      nn.Linear(28*28, 1024),       # HL1
+      nn.LeakyReLU(0.2),
+      nn.Linear(1024, 1024),        # HL2
+      nn.BatchNorm1d(1024),
+      nn.LeakyReLU(0.2),
+      nn.Linear(1024, noise_dim)
     )
   
   def forward(self, x):
@@ -94,24 +94,19 @@ class AlternativeDiscriminator(nn.Module):
     super().__init__()
 
     self.lin_x = nn.Sequential(
-      nn.Linear(28*28, 512),
-      nn.ReLU(),
-      nn.Linear(512, 256)
+      nn.Linear(28*28, 1024),       # HL1?
+      nn.LeakyReLU(0.2)
     )
 
     self.lin_z = nn.Sequential(
-      nn.Linear(noise_dim, 256)
+      nn.Linear(noise_dim, 1024)        #Has to be initialized independently?
     )
 
     self.lin_xz = nn.Sequential(
-      nn.ReLU(),
-      nn.Linear(512, 512),
-      nn.ReLU(),
-      nn.Linear(512, 256),
-      nn.ReLU(),
-      nn.Linear(256, 128),
-      nn.ReLU(),
-      nn.Linear(128, 1),
+      nn.Linear(1024, 1024),        # HL2?
+      nn.BatchNorm1d(1024),
+      nn.LeakyReLU(0.2),
+      nn.Linear(1024, 1),
       nn.Sigmoid()
     )
 
@@ -119,6 +114,6 @@ class AlternativeDiscriminator(nn.Module):
     x = x.view(-1, 28*28)
     x = self.lin_x(x)
     z = self.lin_z(z)
-    xz = torch.cat((x,z), dim=1)
+    xz = x.add(z)
     xz = self.lin_xz(xz)
     return xz
