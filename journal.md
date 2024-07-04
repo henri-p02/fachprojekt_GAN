@@ -18,3 +18,4 @@
 | 17.06. | Anton | Add SummaryWriter to log training progress|
 | 19.06. | Jannik | Add trained models, logs, presentation notebooks |
 | 04.07. | Tristan | Tweak BIGAN Networks for MNIST according to paper
+| 04.07. | Tristan | Tweak Evaluation to work with BIGAN
