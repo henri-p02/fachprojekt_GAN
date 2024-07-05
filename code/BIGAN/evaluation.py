@@ -16,7 +16,7 @@ def encoder_loss(D_output_real):
     return loss(D_output_real, torch.zeros_like(D_output_real))
 
 
-def evaluate(G, D, E, noise_dim, test_loader, device):
+def evaluate(G, D, E, noise_dim, test_loader, device, latent_distribution = torch.randn):
     """Calculate the mean loss for the entire test dataset.
 
     Args:
@@ -42,7 +42,7 @@ def evaluate(G, D, E, noise_dim, test_loader, device):
 
     for data, _ in test_loader:
         real_data = data.to(device) 
-        noise = torch.randn((len(data), noise_dim), device=device)
+        noise = latent_distribution((len(data), noise_dim), device=device)
         fake_data = G(noise)
         batch_size_ratio = len(data)/batch_size
         num_batches += batch_size_ratio

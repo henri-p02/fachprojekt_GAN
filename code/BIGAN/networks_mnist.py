@@ -63,7 +63,7 @@ class SimpleGenerator(nn.Module):
       nn.BatchNorm1d(1024),
       nn.ReLU(),
       nn.Linear(1024, 28*28),
-      #nn.Tanh()                  #Remove??
+      nn.Tanh()                  #Remove?? No!!
     )
 
   def forward(self, x):
@@ -81,7 +81,8 @@ class SimpleEncoder(nn.Module):
       nn.Linear(1024, 1024),        # HL2
       nn.BatchNorm1d(1024),
       nn.LeakyReLU(0.2),
-      nn.Linear(1024, noise_dim)
+      nn.Linear(1024, noise_dim),
+      nn.Tanh()
     )
   
   def forward(self, x):
@@ -94,8 +95,7 @@ class AlternativeDiscriminator(nn.Module):
     super().__init__()
 
     self.lin_x = nn.Sequential(
-      nn.Linear(28*28, 1024),       # HL1?
-      nn.LeakyReLU(0.2)
+      nn.Linear(28*28, 1024)       # HL1?
     )
 
     self.lin_z = nn.Sequential(
@@ -103,6 +103,7 @@ class AlternativeDiscriminator(nn.Module):
     )
 
     self.lin_xz = nn.Sequential(
+      nn.LeakyReLU(0.2),
       nn.Linear(1024, 1024),        # HL2?
       nn.BatchNorm1d(1024),
       nn.LeakyReLU(0.2),

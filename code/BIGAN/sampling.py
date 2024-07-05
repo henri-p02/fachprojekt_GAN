@@ -8,7 +8,7 @@ from networks_mnist import Generator as GeneratorMNIST
 from networks_celeba import Generator as GeneratorCELEBA
 
 
-def sample_mnist(G: GeneratorMNIST, noise_dim: int, n: int = 25, seed: int = None, filename: str|None = None, device: torch.device = torch.device('cpu')) -> None:
+def sample_mnist(G: GeneratorMNIST, noise_dim: int, n: int = 25, seed: int = None, filename: str|None = None, device: torch.device = torch.device('cpu'), latent_distribution = torch.randn) -> None:
     """Samples from a given GAN Generator for MNIST data. Either prints out the results or writes
     it into given file
 
@@ -25,7 +25,7 @@ def sample_mnist(G: GeneratorMNIST, noise_dim: int, n: int = 25, seed: int = Non
     if seed:
         torch.manual_seed(seed)
     
-    noise = torch.randn((n, noise_dim), device=device)
+    noise = latent_distribution((n, noise_dim), device=device)
     samples = G(noise)
     
     samples = (samples + 1) / 2
@@ -50,7 +50,7 @@ def sample_mnist(G: GeneratorMNIST, noise_dim: int, n: int = 25, seed: int = Non
         plt.show()
 
 
-def sample_celeba(G: GeneratorCELEBA, noise_dim:int, n: int = 25, seed: int = None, filename: str|None = None, device: torch.device = torch.device('cpu')) -> None:
+def sample_celeba(G: GeneratorCELEBA, noise_dim:int, n: int = 25, seed: int = None, filename: str|None = None, device: torch.device = torch.device('cpu'), latent_distribution = torch.randn) -> None:
     """Samples from a given GAN Generator for CELEBA data. Either prints out the results or writes
     it into given file
 
@@ -67,7 +67,7 @@ def sample_celeba(G: GeneratorCELEBA, noise_dim:int, n: int = 25, seed: int = No
     if seed:
         torch.manual_seed(seed)
     
-    noise = torch.randn((n, 100), device=device)
+    noise = latent_distribution((n, 100), device=device)
     samples = G(noise)
 
     samples = (samples + 1) / 2
