@@ -91,7 +91,7 @@ class SimpleEncoder(nn.Module):
     x = self.model(x)
     return x
 
-class AlternativeDiscriminator(nn.Module):
+class SimpleDiscriminator(nn.Module):
   def __init__(self, noise_dim):
     super().__init__()
 
@@ -191,3 +191,37 @@ class OriginalGenerator(nn.Module):
     x = f.tanh(x)
     x = x.view(-1, 1, 28, 28)
     return x
+
+class AlternativeDiscriminator(nn.Module):
+  def __init__(self, noise_dim):
+    super().__init__()
+
+    self.lin_x = nn.Sequential(
+      nn.Linear(28*28, 512),
+      nn.ReLU(),
+      nn.Linear(512, 256)
+    )
+
+    self.lin_z = nn.Sequential(
+      nn.Linear(noise_dim, 256)
+    )
+
+    self.lin_xz = nn.Sequential(
+      nn.ReLU(),
+      nn.Linear(512, 512),
+      nn.ReLU(),
+      nn.Linear(512, 256),
+      nn.ReLU(),
+      nn.Linear(256, 128),
+      nn.ReLU(),
+      nn.Linear(128, 1),
+      nn.Sigmoid()
+    )
+
+  def forward(self, x, z):
+    x = x.view(-1, 28*28)
+    x = self.lin_x(x)
+    z = self.lin_z(z)
+    xz = torch.cat((x,z), dim=1)
+    xz = self.lin_xz(xz)
+    return xz
