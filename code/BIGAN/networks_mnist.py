@@ -89,7 +89,7 @@ class SimpleEncoder(nn.Module):
     x = self.model(x)
     return x
 
-class SimpleDiscriminator(nn.Module):
+class AlternativeDiscriminator(nn.Module):
   def __init__(self, noise_dim):
     super().__init__()
 
