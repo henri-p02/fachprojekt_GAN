@@ -1,5 +1,6 @@
 import torch.nn as nn
 import torch
+import torch.nn.functional as f
 
 
 class Generator(nn.Module):
@@ -118,3 +119,75 @@ class AlternativeDiscriminator(nn.Module):
     xz = x.add(z)
     xz = self.lin_xz(xz)
     return xz
+
+class OriginalDiscriminator(nn.Module):
+  def __init__(self, z_dim):
+    super().__init__()
+    self.lin1 = nn.Linear(28*28, 1024)
+    self.lin2 = nn.Linear(1024, 1024)
+    self.lin3 = nn.Linear(1024, 1)
+
+    self.batch_norm = nn.BatchNorm1d(1024, affine=False)
+
+    self.lin_z = nn.Linear(z_dim, 1024)
+
+    nn.init.normal_(self.lin1.weight, 0.0, 0.02)
+    nn.init.normal_(self.lin2.weight, 0.0, 0.02)
+    nn.init.normal_(self.lin3.weight, 0.0, 0.02)
+    nn.init.normal_(self.lin_z.weight, 0.0, 0.1)
+
+  def forward(self, x, z):
+    x = x.view(-1, 28*28)
+    x = self.lin1(x)
+    x = f.leaky_relu(x + self.lin_z(z), negative_slope=0.2)
+    x = self.lin2(x)
+    x = self.batch_norm(x)
+    x = f.leaky_relu(x + self.lin_z(z), negative_slope=0.2)
+    x = self.lin3(x)
+    x = f.sigmoid(x)
+    return x
+
+class OriginalEncoder(nn.Module):
+  def __init__(self, z_dim):
+    super().__init__()
+    self.lin1 = nn.Linear(28*28, 1024)
+    self.lin2 = nn.Linear(1024, 1024)
+    self.lin3 = nn.Linear(1024, z_dim)
+
+    self.batch_norm = nn.BatchNorm1d(1024, affine=False)
+
+    nn.init.normal_(self.lin1.weight, 0.0, 0.02)
+    nn.init.normal_(self.lin2.weight, 0.0, 0.02)
+    nn.init.normal_(self.lin3.weight, 0.0, 0.02)
+
+  def forward(self, x):
+    x = x.view(-1, 28*28)
+    x = f.leaky_relu(self.lin1(x), negative_slope=0.2)
+    x = self.lin2(x)
+    x = self.batch_norm(x)
+    x = f.leaky_relu(x, negative_slope=0.2)
+    x = self.lin3(x)
+    return x
+
+class OriginalGenerator(nn.Module):
+  def __init__(self, z_dim):
+    super().__init__()
+    self.lin1 = nn.Linear(z_dim, 1024)
+    self.lin2 = nn.Linear(1024, 1024)
+    self.lin3 = nn.Linear(1024, 28*28)
+
+    self.batch_norm = nn.BatchNorm1d(1024, affine=False)
+
+    nn.init.normal_(self.lin1.weight, 0.0, 0.02)
+    nn.init.normal_(self.lin2.weight, 0.0, 0.02)
+    nn.init.normal_(self.lin3.weight, 0.0, 0.02)
+
+  def forward(self, x):
+    x = f.leaky_relu(self.lin1(x), negative_slope=0.2)
+    x = self.lin2(x)
+    x = self.batch_norm(x)
+    x = f.leaky_relu(x, negative_slope=0.2)
+    x = self.lin3(x)
+    x = f.tanh(x)
+    x = x.view(-1, 1, 28, 28)
+    return x
