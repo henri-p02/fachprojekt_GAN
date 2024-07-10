@@ -17,5 +17,14 @@
 | 17.06. | Henri | Add interpolation in latent space |
 | 17.06. | Anton | Add SummaryWriter to log training progress|
 | 19.06. | Jannik | Add trained models, logs, presentation notebooks |
+| 29.06. | Anton | Add training notebook for BiGAN and linear nets for MNIST images
 | 04.07. | Tristan | Tweak BIGAN Networks for MNIST according to paper
 | 04.07. | Tristan | Tweak Evaluation to work with BIGAN
+| 09.07. | Anton | Add new linear networks for MNIST
+| 09.07. | Anton | Add presentation notebook for MNIST
+| 09.07. | Anton | Add notebook for manually finding z, s.t. G(z) = img
+| 09.07. | Anton | Add new linear networks for mnist
+| 09.07. | Anton | Add trained MNIST networks and Tensorboard file
+| 10.07. | Anton | Add presentation notebook for CELEBA
+| 10.07. | Anton | Add new network structure for CELEBA images
+| 10.07. | Anton | Add trained CELEBA networks and Tensorboard file
